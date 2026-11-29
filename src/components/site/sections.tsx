@@ -1,6 +1,5 @@
 import {
   BOOKING_URL,
-  CONTACT_EMAIL,
   CONTACT_PHONE,
   SITE_URL,
   formatPhone,
@@ -57,10 +56,6 @@ export function ContactSection({ returnPath }: { returnPath: string }) {
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 Open the calendar
               </a>
-            </li>
-            <li>
-              <strong>Email us</strong>
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             </li>
           </ul>
         </div>
