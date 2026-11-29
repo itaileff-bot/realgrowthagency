@@ -25,9 +25,12 @@ export function SiteFooter() {
             <Link href="/pricing#questions">Common questions</Link>
             <Link href="/#contact">Contact us</Link>
             <Link href="/blog">Blog</Link>
-            <Link href="/free-website-manual">Free website manual</Link>
-            <Link href="/website-training">Website training</Link>
             <AdminLoginButton />
+          </div>
+          <div className="rg-footer__col">
+            <h2>Do it yourself</h2>
+            <Link href="/free-website-manual">Free website manual</Link>
+            <Link href="/website-training">Live website training</Link>
           </div>
           <div className="rg-footer__col">
             <h2>More from us</h2>

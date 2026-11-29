@@ -463,6 +463,47 @@ nav.rg-nav {
   color: var(--rg-muted);
 }
 
+/* ── Do it yourself ── */
+.rg-diy {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.rg-diy__card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 40px 32px;
+  border-radius: var(--rg-radius);
+  background: var(--rg-alt);
+  color: var(--rg-ink);
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.rg-diy__card:hover {
+  border-color: var(--rg-blue);
+}
+
+.rg-diy__tag {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #b64400;
+}
+
+.rg-diy__card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.rg-diy__card p {
+  color: var(--rg-muted);
+  flex: 1;
+}
+
 /* ── Work ── */
 .rg-work {
   display: grid;
@@ -927,6 +968,7 @@ footer.rg-footer {
   .rg-facts,
   .rg-steps,
   .rg-tiles,
+  .rg-diy,
   .rg-packages,
   .rg-notes,
   .rg-contact {
@@ -985,6 +1027,7 @@ footer.rg-footer {
   .rg-note,
   .rg-form,
   .rg-step,
+  .rg-diy__card,
   .rg-tile {
     padding: 32px 22px;
   }
