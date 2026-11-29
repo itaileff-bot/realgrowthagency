@@ -27,11 +27,11 @@ export default function TrainingCheckoutButton({ label }: { label: string }) {
 
   return (
     <>
-      <button type="button" className="btn-primary offer-full" onClick={start} disabled={busy}>
+      <button type="button" className="rg-btn" onClick={start} disabled={busy}>
         {busy ? 'Opening secure checkout...' : label}
       </button>
       {error && (
-        <p className="offer-error" role="alert">
+        <p className="rg-offer__error" role="alert">
           {error}
         </p>
       )}

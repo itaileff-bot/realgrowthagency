@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SiteFooter, SiteNav } from '@/components/offers/SiteChrome';
 import TrainingCheckoutButton from '@/components/offers/TrainingCheckoutButton';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { SiteNav } from '@/components/site/SiteNav';
+import { FaqList } from '@/components/site/sections';
 import { checkOfferEnv } from '@/lib/offerEnv';
 import { jsonLd, SITE_NAME, SITE_URL } from '@/lib/site';
 import { formatPrice, TRAINING } from '@/lib/training';
+import '@/styles/site.css';
 import '@/styles/offers.css';
 
 // The pay button depends on runtime configuration, so render per request.
@@ -12,14 +15,23 @@ export const dynamic = 'force-dynamic';
 
 const price = formatPrice(TRAINING.priceCents, TRAINING.currency);
 const title = 'Website Training: Build Your Own Site With a Live Guide';
-const description = `${TRAINING.sessions} live one-to-one sessions that take you from no website to a live, search-ready site you own. ${price}, fixed price.`;
+const description = TRAINING.paidEnrolmentOpen
+  ? `${TRAINING.sessions} live one-to-one sessions that take you from no website to a live, search-ready site you own. ${price}, fixed price.`
+  : `${TRAINING.sessions} live one-to-one sessions that take you from no website to a live, search-ready site you own. Book a free call to get started.`;
 
 export const metadata: Metadata = {
-  title: { absolute: `${title} | ${SITE_NAME}` },
+  title,
   description,
   alternates: { canonical: '/website-training' },
-  openGraph: { title, description, url: `${SITE_URL}/website-training`, siteName: SITE_NAME, type: 'website', images: ['/opengraph-image'] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/twitter-image'] },
+  openGraph: {
+    title: `${title} | ${SITE_NAME}`,
+    description,
+    url: `${SITE_URL}/website-training`,
+    siteName: SITE_NAME,
+    type: 'website',
+    images: ['/opengraph-image'],
+  },
+  twitter: { card: 'summary_large_image', title: `${title} | ${SITE_NAME}`, description, images: ['/twitter-image'] },
 };
 
 const sessions = [
@@ -51,17 +63,17 @@ const faqs = [
     a: 'A computer, an email address and an idea of what the site is for. You will also need a domain name and a Claude subscription, which we set up together in session one.',
   },
   {
-    q: 'How do the sessions get scheduled?',
-    a: 'After payment you book your first session straight away. The remaining sessions are scheduled with you at the end of each call.',
+    q: 'How do I get started?',
+    a: 'Book a free call. We look at what you want to build, answer your questions and schedule your sessions from there.',
   },
   {
     q: 'Would you rather have it built for you?',
-    a: 'Yes, we do that too. See our pricing on the home page or contact us for a fixed-price proposal.',
+    a: 'We do that too. See our pricing page or contact us for a fixed price in writing.',
   },
 ];
 
 export default function WebsiteTrainingPage() {
-  const payOnline = checkOfferEnv().stripe;
+  const payOnline = TRAINING.paidEnrolmentOpen && checkOfferEnv().stripe;
   const pageJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -72,13 +84,17 @@ export default function WebsiteTrainingPage() {
         description: TRAINING.summary,
         url: `${SITE_URL}/website-training`,
         provider: { '@id': `${SITE_URL}/#organization` },
-        offers: {
-          '@type': 'Offer',
-          price: (TRAINING.priceCents / 100).toFixed(2),
-          priceCurrency: TRAINING.currency.toUpperCase(),
-          category: 'Paid',
-          url: `${SITE_URL}/website-training`,
-        },
+        ...(TRAINING.paidEnrolmentOpen
+          ? {
+              offers: {
+                '@type': 'Offer',
+                price: (TRAINING.priceCents / 100).toFixed(2),
+                priceCurrency: TRAINING.currency.toUpperCase(),
+                category: 'Paid',
+                url: `${SITE_URL}/website-training`,
+              },
+            }
+          : {}),
         hasCourseInstance: {
           '@type': 'CourseInstance',
           courseMode: 'Online',
@@ -97,45 +113,44 @@ export default function WebsiteTrainingPage() {
   };
 
   return (
-    <>
+    <div className="rg">
+      <a href="#main" className="rg-skip">
+        Skip to main content
+      </a>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageJsonLd) }} />
       <SiteNav />
-      <main>
-        <section className="offer-hero">
-          <div className="container offer-grid">
+      <main id="main">
+        <section className="rg-hero">
+          <div className="rg-wrap rg-offer">
             <div>
-              <div className="section-label">Live training</div>
-              <h1 className="section-title">Build your own website with a guide beside you</h1>
-              <p className="offer-lead">{TRAINING.summary}</p>
-              <ul className="offer-list">
+              <p className="rg-eyebrow">Live training</p>
+              <h1 className="rg-h1">Build your own website with a guide beside you.</h1>
+              <p className="rg-lead">{TRAINING.summary}</p>
+              <ul className="rg-checks">
                 {included.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
-            <div className="offer-form-card offer-price-card">
+            <div className="rg-offer__card">
               <h2>{TRAINING.name}</h2>
-              <div className="price">{price}</div>
-              <p className="price-sub">
-                One fixed price for {TRAINING.sessions} sessions. No hourly billing.
-              </p>
               {payOnline ? (
                 <>
+                  <p className="rg-offer__price">{price}</p>
+                  <p>
+                    One fixed price for {TRAINING.sessions} sessions. No hourly billing.
+                  </p>
                   <TrainingCheckoutButton label={`Enrol and pay ${price}`} />
-                  <p className="offer-small">Secure payment by Stripe. You book your first session right after paying.</p>
+                  <p className="rg-offer__small">Secure payment by Stripe. You book your first session right after paying.</p>
                 </>
               ) : (
                 <>
-                  <a
-                    className="btn-primary offer-full"
-                    href={TRAINING.bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Book a call to enrol
+                  <p>Start with a free call. We look at what you want to build and plan your sessions with you.</p>
+                  <a className="rg-btn" href={TRAINING.bookingUrl} target="_blank" rel="noopener noreferrer">
+                    Book a free call
                   </a>
-                  <p className="offer-small">
-                    Or <Link href="/#contact">send us a message</Link> and we will reply within 24 hours.
+                  <p className="rg-offer__small">
+                    Or <Link href="/#contact">send us a message</Link> and we reply within one business day.
                   </p>
                 </>
               )}
@@ -143,39 +158,36 @@ export default function WebsiteTrainingPage() {
           </div>
         </section>
 
-        <section className="offer-section">
-          <div className="container">
-            <h2>What we cover in each session</h2>
-            <div className="offer-steps">
+        <section className="rg-section rg-alt">
+          <div className="rg-wrap">
+            <div className="rg-head">
+              <h2 className="rg-h2">What we cover in each session</h2>
+            </div>
+            <div className="rg-offer__sessions">
               {sessions.map((item) => (
-                <div className="offer-step" key={item.n}>
+                <div className="rg-offer__session" key={item.n}>
                   <span>{item.n}</span>
                   <h3>{item.h}</h3>
                   <p>{item.p}</p>
                 </div>
               ))}
             </div>
-            <p className="offer-lead" style={{ marginTop: 28 }}>
+            <p className="rg-offer__more">
               Want to try it alone first? <Link href="/free-website-manual">Download the free manual</Link>.
             </p>
           </div>
         </section>
 
-        <section className="offer-section offer-alt">
-          <div className="container">
-            <h2>Common questions</h2>
-            <div className="offer-faq">
-              {faqs.map((item) => (
-                <details key={item.q}>
-                  <summary>{item.q}</summary>
-                  <p>{item.a}</p>
-                </details>
-              ))}
+        <section className="rg-section" id="questions">
+          <div className="rg-wrap">
+            <div className="rg-head">
+              <h2 className="rg-h2">Common questions</h2>
             </div>
+            <FaqList faqs={faqs} />
           </div>
         </section>
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

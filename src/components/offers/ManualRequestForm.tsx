@@ -48,13 +48,13 @@ export default function ManualRequestForm({ mode, thanksUrl }: Props) {
 
   if (status === 'done') {
     return (
-      <div className="offer-form-card" role="status">
+      <div className="rg-offer__card" role="status">
         <h2>Your manual is ready</h2>
         <p>We have also emailed you the link so you can find it later.</p>
-        <a className="btn-primary offer-full" href={downloadUrl} download>
+        <a className="rg-btn" href={downloadUrl} download>
           Download the manual (PDF)
         </a>
-        <p className="offer-small">
+        <p className="rg-offer__small">
           Want a guide while you build? <a href="/website-training">See the live training</a>.
         </p>
       </div>
@@ -63,7 +63,7 @@ export default function ManualRequestForm({ mode, thanksUrl }: Props) {
 
   return (
     <form
-      className="contact-form offer-form-card"
+      className="rg-offer__card"
       onSubmit={onSubmit}
       action={mode === 'fallback' ? FALLBACK_ACTION : undefined}
       method={mode === 'fallback' ? 'POST' : undefined}
@@ -75,34 +75,32 @@ export default function ManualRequestForm({ mode, thanksUrl }: Props) {
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_next" value={thanksUrl} />
-          <input type="text" name="_honey" className="offer-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <input type="text" name="_honey" className="rg-offer__hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         </>
       )}
-      <div className="form-group">
+      <div className="rg-field">
         <label htmlFor="manual-name">First name</label>
         <input id="manual-name" type="text" name="name" autoComplete="given-name" maxLength={100} required />
       </div>
-      <div className="form-group">
+      <div className="rg-field">
         <label htmlFor="manual-email">Email</label>
         <input id="manual-email" type="email" name="email" autoComplete="email" maxLength={200} required />
       </div>
       {mode === 'api' && (
-        <div className="offer-hp" aria-hidden="true">
+        <div className="rg-offer__hp" aria-hidden="true">
           <label htmlFor="manual-company">Company</label>
           <input id="manual-company" type="text" name="company" tabIndex={-1} autoComplete="off" />
         </div>
       )}
       {error && (
-        <p className="offer-error" role="alert">
+        <p className="rg-offer__error" role="alert">
           {error}
         </p>
       )}
-      <button type="submit" className="btn-primary offer-full" disabled={status === 'sending'}>
+      <button type="submit" className="rg-btn" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending...' : 'Send me the manual'}
       </button>
-      <p className="offer-small">
-        We will email you the manual and occasional website tips. Unsubscribe any time.
-      </p>
+      <p className="rg-offer__small">It is free. We email you the manual and occasional website tips.</p>
     </form>
   );
 }

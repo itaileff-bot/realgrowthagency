@@ -1,25 +1,35 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ManualRequestForm from '@/components/offers/ManualRequestForm';
-import { SiteFooter, SiteNav } from '@/components/offers/SiteChrome';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { SiteNav } from '@/components/site/SiteNav';
+import { FaqList } from '@/components/site/sections';
 import { checkAdminEnv } from '@/lib/adminEnv';
 import { jsonLd, SITE_NAME, SITE_URL } from '@/lib/site';
 import { MANUAL } from '@/lib/training';
+import '@/styles/site.css';
 import '@/styles/offers.css';
 
 // The form mode depends on runtime configuration, so render per request.
 export const dynamic = 'force-dynamic';
 
-const title = 'Free Website Builder Manual: Build Your Own Site Step by Step';
+const title = 'Free Website Builder Manual: Build Your Own Site';
 const description =
   'A free 22-page manual for people who have never built a website. GitHub and Vercel setup, the benchmark method, favicon, SEO, AI search, social and back end, in order.';
 
 export const metadata: Metadata = {
-  title: { absolute: `${title} | ${SITE_NAME}` },
+  title,
   description,
   alternates: { canonical: '/free-website-manual' },
-  openGraph: { title, description, url: `${SITE_URL}/free-website-manual`, siteName: SITE_NAME, type: 'website', images: ['/opengraph-image'] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/twitter-image'] },
+  openGraph: {
+    title: `${title} | ${SITE_NAME}`,
+    description,
+    url: `${SITE_URL}/free-website-manual`,
+    siteName: SITE_NAME,
+    type: 'website',
+    images: ['/opengraph-image'],
+  },
+  twitter: { card: 'summary_large_image', title: `${title} | ${SITE_NAME}`, description, images: ['/twitter-image'] },
 };
 
 const parts = [
@@ -48,7 +58,7 @@ const faqs = [
   },
   {
     q: 'What if I get stuck?',
-    a: 'You can book our live website training, where we work through the manual with you on your own site over four one-to-one sessions.',
+    a: 'Book a free call and ask about our live website training, where we work through the manual with you on your own site.',
   },
 ];
 
@@ -78,21 +88,24 @@ export default function FreeWebsiteManualPage() {
   };
 
   return (
-    <>
+    <div className="rg">
+      <a href="#main" className="rg-skip">
+        Skip to main content
+      </a>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageJsonLd) }} />
       <SiteNav />
-      <main>
-        <section className="offer-hero">
-          <div className="container offer-grid">
+      <main id="main">
+        <section className="rg-hero">
+          <div className="rg-wrap rg-offer">
             <div>
-              <div className="section-label">Free download</div>
-              <h1 className="section-title">Build your own website, step by step</h1>
-              <p className="offer-lead">
+              <p className="rg-eyebrow">Free download</p>
+              <h1 className="rg-h1">Build your own website, step by step.</h1>
+              <p className="rg-lead">
                 {MANUAL.title} is a free {MANUAL.pages}-page guide for people who have never built a website. Follow
                 ten parts in order and finish with a live site on your own domain that Google and AI assistants can
                 find.
               </p>
-              <ul className="offer-list">
+              <ul className="rg-checks">
                 {parts.map((part) => (
                   <li key={part}>{part}</li>
                 ))}
@@ -102,24 +115,19 @@ export default function FreeWebsiteManualPage() {
           </div>
         </section>
 
-        <section className="offer-section">
-          <div className="container">
-            <h2>Common questions</h2>
-            <div className="offer-faq">
-              {faqs.map((item) => (
-                <details key={item.q}>
-                  <summary>{item.q}</summary>
-                  <p>{item.a}</p>
-                </details>
-              ))}
+        <section className="rg-section rg-alt" id="questions">
+          <div className="rg-wrap">
+            <div className="rg-head">
+              <h2 className="rg-h2">Common questions</h2>
             </div>
-            <p className="offer-lead" style={{ marginTop: 28 }}>
+            <FaqList faqs={faqs} />
+            <p className="rg-offer__more">
               Prefer to build it with a guide beside you? <Link href="/website-training">See the live website training</Link>.
             </p>
           </div>
         </section>
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

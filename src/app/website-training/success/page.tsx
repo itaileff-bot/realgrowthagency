@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SiteFooter, SiteNav } from '@/components/offers/SiteChrome';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { SiteNav } from '@/components/site/SiteNav';
 import { getCheckoutSession, isCheckoutSessionId } from '@/lib/stripe';
 import { TRAINING } from '@/lib/training';
+import '@/styles/site.css';
 import '@/styles/offers.css';
 
 export const dynamic = 'force-dynamic';
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 
 /** Confirms the payment with Stripe before showing the booking link. */
 async function isPaid(sessionId: unknown): Promise<boolean> {
-  if (!isCheckoutSessionId(sessionId)) return false;
+  if (!TRAINING.paidEnrolmentOpen || !isCheckoutSessionId(sessionId)) return false;
   try {
     const session = await getCheckoutSession(sessionId);
     return session.payment_status === 'paid' && session.metadata?.offer === TRAINING.id;
@@ -31,32 +33,32 @@ export default async function TrainingSuccessPage({
 }) {
   const paid = await isPaid((await searchParams).session_id);
   return (
-    <>
+    <div className="rg">
       <SiteNav />
-      <main>
-        <section className="offer-hero">
-          <div className="container" style={{ maxWidth: 640 }}>
+      <main id="main">
+        <section className="rg-hero">
+          <div className="rg-wrap rg-offer__simple">
             {paid ? (
               <>
-                <div className="section-label">Payment received</div>
-                <h1 className="section-title">You are enrolled</h1>
-                <p className="offer-lead" style={{ marginBottom: 24 }}>
+                <p className="rg-eyebrow">Payment received</p>
+                <h1 className="rg-h1">You are enrolled</h1>
+                <p className="rg-lead">
                   Thank you. Stripe has emailed your receipt. Book your first session now and we will take it from
                   there.
                 </p>
-                <a className="btn-primary" href={TRAINING.bookingUrl} target="_blank" rel="noopener noreferrer">
+                <a className="rg-btn" href={TRAINING.bookingUrl} target="_blank" rel="noopener noreferrer">
                   Book your first session
                 </a>
               </>
             ) : (
               <>
-                <div className="section-label">Enrolment</div>
-                <h1 className="section-title">We could not confirm a payment</h1>
-                <p className="offer-lead" style={{ marginBottom: 24 }}>
+                <p className="rg-eyebrow">Enrolment</p>
+                <h1 className="rg-h1">We could not confirm a payment</h1>
+                <p className="rg-lead">
                   If you have just paid, your receipt from Stripe is your confirmation and we will be in touch. If
                   not, you can go back and enrol.
                 </p>
-                <Link className="btn-primary" href="/website-training">
+                <Link className="rg-btn" href="/website-training">
                   Back to website training
                 </Link>
               </>
@@ -65,6 +67,6 @@ export default async function TrainingSuccessPage({
         </section>
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

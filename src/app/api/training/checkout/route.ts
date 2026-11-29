@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { assertSameOrigin } from '@/lib/apiSecurity';
 import { clientIp, enforcePublicRateLimit, RateLimitError } from '@/lib/rateLimit';
 import { createTrainingCheckout, StripeConfigError } from '@/lib/stripe';
+import { TRAINING } from '@/lib/training';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -21,6 +22,7 @@ export async function POST(request: Request) {
     assertSameOrigin(request);
     if (Number(request.headers.get('content-length') || 0) > 100) throw new Error('INVALID_INPUT');
     await enforcePublicRateLimit('checkout_ip', clientIp(request), 10, 60 * 60_000);
+    if (!TRAINING.paidEnrolmentOpen) throw new StripeConfigError();
     const session = await createTrainingCheckout(new URL(request.url).origin);
     if (!session.url) throw new Error('STRIPE_NO_URL');
     return reply({ ok: true, url: session.url });

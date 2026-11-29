@@ -1,38 +1,29 @@
-/* Free manual and website training pages. Mobile first: base rules target 375px. */
-.offer-hero { padding: 120px 0 48px; background: linear-gradient(160deg, #f8f7ff 0%, #fff 40%, #f0faf7 70%, #fff5f5 100%); }
-.offer-hero .section-title { margin-bottom: 12px; }
-.offer-lead { color: #555; font-size: 1.05rem; line-height: 1.7; max-width: 640px; }
-.offer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.offer-section { padding: 48px 0; }
-.offer-section h2 { font-family: var(--font-space); font-size: 1.6rem; line-height: 1.2; margin-bottom: 16px; }
-.offer-list { list-style: none; display: grid; gap: 12px; margin: 20px 0 0; padding: 0; }
-.offer-list li { position: relative; padding-left: 28px; color: #444; line-height: 1.6; }
-.offer-list li::before { content: '\2713'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
-.offer-form-card { background: #fff; border: 2px solid #f0f0f0; border-radius: 24px; padding: 28px 22px; box-shadow: 0 20px 60px rgba(108,60,233,0.08); }
-.offer-form-card h2 { font-family: var(--font-space); font-size: 1.4rem; margin-bottom: 4px; }
-.offer-form-card p { color: #555; line-height: 1.6; margin-bottom: 16px; }
-.offer-full { display: block; width: 100%; text-align: center; }
-.offer-full:disabled { opacity: 0.7; cursor: wait; transform: none; }
-.offer-small { font-size: 0.82rem; color: #777 !important; margin: 14px 0 0 !important; }
-.offer-small a, .offer-lead a, .offer-faq a { color: var(--primary); font-weight: 600; }
-.offer-error { color: #c62828 !important; font-size: 0.9rem; margin: 12px 0 0 !important; }
-.offer-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.offer-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.offer-step { background: #fff; border: 2px solid #f0f0f0; border-radius: 20px; padding: 22px; }
-.offer-step span { display: inline-block; font-family: var(--font-space); font-weight: 700; color: var(--primary); font-size: 0.85rem; margin-bottom: 6px; }
-.offer-step h3 { font-size: 1.05rem; margin-bottom: 6px; }
-.offer-step p { color: #666; font-size: 0.92rem; line-height: 1.6; }
-.offer-price-card .price { font-family: var(--font-space); font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
-.offer-price-card .price-sub { color: #777; font-size: 0.9rem; margin-bottom: 20px; }
-.offer-faq { display: grid; gap: 12px; }
-.offer-faq details { background: #fff; border: 2px solid #f0f0f0; border-radius: 16px; padding: 16px 18px; }
-.offer-faq summary { font-weight: 700; cursor: pointer; }
-.offer-faq p { color: #555; line-height: 1.7; margin-top: 10px; }
-.offer-alt { background: var(--light); }
+/* Free manual and website training pages. Loaded with site.css and scoped
+   under .rg. Mobile first: base rules target 375px. */
+.rg .rg-offer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; text-align: left; padding-bottom: 72px; }
+.rg .rg-offer .rg-lead { margin-left: 0; margin-right: 0; }
+.rg .rg-offer .rg-checks { margin-top: 28px; }
+.rg .rg-offer__card { display: grid; gap: 20px; padding: 32px 24px; border-radius: var(--rg-radius); background: var(--rg-alt); }
+.rg .rg-offer__card h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+.rg .rg-offer__card p { color: var(--rg-muted); }
+.rg .rg-offer__card .rg-btn { width: 100%; }
+.rg .rg-offer__card .rg-btn:disabled { opacity: 0.7; cursor: wait; }
+.rg .rg-offer__price { font-size: 3rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--rg-ink) !important; }
+.rg .rg-offer__small { font-size: 1rem; }
+.rg .rg-offer__small a, .rg .rg-offer__more a { color: var(--rg-link); font-weight: 500; }
+.rg .rg-offer__small a:hover, .rg .rg-offer__more a:hover { text-decoration: underline; }
+.rg .rg-offer__error { color: #b3261e !important; font-size: 1.0625rem; }
+.rg .rg-offer__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rg .rg-offer__more { margin-top: 40px; text-align: center; color: var(--rg-muted); }
+.rg .rg-offer__sessions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.rg .rg-offer__session { padding: 28px 24px; border-radius: var(--rg-radius); background: #fff; }
+.rg .rg-offer__session span { display: block; font-size: 1.0625rem; font-weight: 600; color: #b64400; margin-bottom: 6px; }
+.rg .rg-offer__session h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+.rg .rg-offer__session p { color: var(--rg-muted); font-size: 1.0625rem; }
+.rg .rg-offer__simple { max-width: 680px; margin: 0 auto; text-align: center; padding-bottom: 96px; }
+.rg .rg-offer__simple .rg-btn { margin-top: 32px; }
 @media (min-width: 900px) {
-  .offer-hero { padding: 150px 0 64px; }
-  .offer-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 56px; }
-  .offer-section { padding: 72px 0; }
-  .offer-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .offer-form-card { padding: 36px 32px; position: sticky; top: 100px; }
+  .rg .rg-offer { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 64px; padding-bottom: 104px; }
+  .rg .rg-offer__card { padding: 40px 36px; position: sticky; top: 96px; }
+  .rg .rg-offer__sessions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

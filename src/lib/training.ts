@@ -11,6 +11,10 @@ export const TRAINING = {
   sessions: 4,
   sessionMinutes: 60,
   priceCents: 120_000,
+  // While false the site shows no price and takes no payment: the page offers
+  // a free call instead, and the checkout route refuses. Set to true only once
+  // the price above is confirmed and the Stripe keys are in Vercel.
+  paidEnrolmentOpen: false as boolean,
   currency: 'usd',
   // Booking page shown after payment. utm tags attribute the booking.
   bookingUrl:
