@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SiteNav } from '@/components/site/SiteNav';
 import { SiteFooter } from '@/components/site/SiteFooter';
+import { MANUAL } from '@/lib/training';
 import {
   BookCallButton,
   ContactSection,
@@ -313,7 +314,41 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="rg-section">
+        <section className="rg-section" id="diy">
+          <div className="rg-wrap">
+            <div className="rg-head">
+              <p className="rg-eyebrow">Do it yourself</p>
+              <h2 className="rg-h2">Rather build it yourself? We can help with that too.</h2>
+              <p className="rg-lead">
+                Start with our free step-by-step manual, or have us beside you
+                on live calls while you build your own site.
+              </p>
+            </div>
+            <div className="rg-diy">
+              <Link href="/free-website-manual" className="rg-diy__card">
+                <span className="rg-diy__tag">Free download</span>
+                <h3>The Website Builder Manual</h3>
+                <p>
+                  A {MANUAL.pages}-page guide for people who have never built a
+                  website: accounts, benchmark sites, brand kit, build, go live,
+                  SEO, AI search, social and back end, in order.
+                </p>
+                <span className="rg-link">Get the free manual</span>
+              </Link>
+              <Link href="/website-training" className="rg-diy__card">
+                <span className="rg-diy__tag">Live training</span>
+                <h3>Guided website training</h3>
+                <p>
+                  Four live one-to-one sessions. We work through the manual with
+                  you on your own site, and you own everything at the end.
+                </p>
+                <span className="rg-link">See the training</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="rg-section rg-alt">
           <div className="rg-wrap">
             <div className="rg-head">
               <h2 className="rg-h2">Common questions.</h2>
