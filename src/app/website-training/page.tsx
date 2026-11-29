@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 const sessions = [
   { n: 'Session 1', h: 'Accounts and benchmarks', p: 'GitHub, Vercel and your domain set up together, then we break down your benchmark sites into a brief.' },
-  { n: 'Session 2', h: 'Brand kit and first build', p: 'Favicon, colours and share image prepared, then your first working version built with Claude Code.' },
+  { n: 'Session 2', h: 'Brand kit and first build', p: 'Favicon, colours and share image prepared, then your first working version built with the AI coding assistant you choose. We recommend Claude Code.' },
   { n: 'Session 3', h: 'Go live and get found', p: 'Your domain connected, then SEO and AI search set up so Google and assistants can read the site.' },
   { n: 'Session 4', h: 'Back end and handover', p: 'Analytics, forms, email and security checked, plus the weekly routine to keep the site improving.' },
 ];
@@ -60,7 +60,7 @@ const faqs = [
   },
   {
     q: 'What do I need before the first session?',
-    a: 'A computer, an email address and an idea of what the site is for. You will also need a domain name and a Claude subscription, which we set up together in session one.',
+    a: 'A computer, an email address and an idea of what the site is for. You will also need a domain name and a subscription to an AI coding assistant. We recommend Claude Code and can also work with OpenAI Codex. We set both up together in session one.',
   },
   {
     q: 'How do I get started?',

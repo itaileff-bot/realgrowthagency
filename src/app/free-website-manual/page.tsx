@@ -14,8 +14,7 @@ import '@/styles/offers.css';
 export const dynamic = 'force-dynamic';
 
 const title = 'Free Website Builder Manual: Build Your Own Site';
-const description =
-  'A free 22-page manual for people who have never built a website. GitHub and Vercel setup, the benchmark method, favicon, SEO, AI search, social and back end, in order.';
+const description = `A free ${MANUAL.pages}-page manual for people who have never built a website. GitHub and Vercel setup, the benchmark method, favicon, SEO, AI search, social and back end, in order.`;
 
 export const metadata: Metadata = {
   title,
@@ -36,7 +35,7 @@ const parts = [
   'Set up GitHub, Vercel, your domain and your Google tools the right way',
   'Use three to five benchmark websites as a reference, without copying them',
   'Prepare a brand kit, a full favicon set and a social share image',
-  'Build the site with Claude Code using paste-ready instructions',
+  'Build the site with the AI coding assistant you choose (we recommend Claude Code), using paste-ready instructions',
   'Go live on your own domain with a launch-day checklist',
   'SEO: titles, schema, sitemap, Search Console and content',
   'AI search (GEO): get read and quoted by ChatGPT, Claude and Perplexity',
@@ -46,7 +45,7 @@ const parts = [
 const faqs = [
   {
     q: 'Do I need to know how to code?',
-    a: 'No. The manual shows you how to describe what you want in plain English and have an AI coding assistant write the site, while you make the decisions and check the work.',
+    a: 'No. The manual shows you how to describe what you want in plain English and have an AI coding assistant write the site, while you make the decisions and check the work. We recommend Claude Code, and the manual also covers OpenAI Codex and other assistants.',
   },
   {
     q: 'How long does it take to build a website with the manual?',
@@ -54,7 +53,7 @@ const faqs = [
   },
   {
     q: 'What does it cost to run a site built this way?',
-    a: 'GitHub and Vercel have free plans to start. You pay for a domain name, usually 10 to 20 US dollars a year, and a Claude subscription for the AI assistant.',
+    a: 'GitHub and Vercel have free plans to start. You pay for a domain name, usually 10 to 20 US dollars a year, and a subscription to the AI coding assistant you choose.',
   },
   {
     q: 'What if I get stuck?',

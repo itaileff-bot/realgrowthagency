@@ -24,7 +24,7 @@ export const TRAINING = {
 export const MANUAL = {
   title: 'The Website Builder Manual',
   path: '/downloads/website-builder-manual.pdf',
-  pages: 22,
+  pages: 24,
 } as const;
 
 export function formatPrice(cents: number, currency: string): string {
