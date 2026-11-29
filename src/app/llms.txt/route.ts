@@ -1,5 +1,5 @@
 import { FAQS, HOSTING_PRICE, PACKAGES } from '@/lib/pricing';
-import { BOOKING_URL, CONTACT_EMAIL, SITE_NAME, SITE_URL } from '@/lib/site';
+import { BOOKING_URL, SITE_NAME, SITE_URL } from '@/lib/site';
 
 // Built once at deploy time from the same data the pricing page renders.
 export const dynamic = 'force-static';
@@ -36,7 +36,7 @@ ${faqs}
 
 ## Contact
 - Book a free 30 minute call: ${BOOKING_URL.split('?')[0]}
-- Email: ${CONTACT_EMAIL}
+- Send a message: ${SITE_URL}/#contact
 `;
 }
 
