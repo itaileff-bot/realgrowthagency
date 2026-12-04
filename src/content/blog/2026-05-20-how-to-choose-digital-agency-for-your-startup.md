@@ -32,11 +32,11 @@ The four ways are a do-it-yourself website builder, a freelancer, an agency, and
 
 Costs range from a monthly subscription for a do-it-yourself builder to a one-time project fee for a done-for-you site. Compare the total over two or three years, not the first invoice.
 
-**DIY website builders** charge a subscription for as long as the site is live. As of December 2026, [Squarespace's published plans](https://www.squarespace.com/pricing) start at $19 a month and [Wix's premium plans](https://www.wix.com/plans) start at $17.77 a month, both on annual billing. Higher plans cost more, and the price does not include your time.
+**DIY website builders** charge a subscription for as long as the site is live. As one reference point, [Wix's premium plans](https://www.wix.com/plans) start at $17.77 a month on annual billing as of December 2026. Higher plans cost more, and the price does not include your time.
 
 **Freelancers and agencies** quote by project, and quotes for the same brief vary widely. Ask at least three for a fixed quote in writing that lists the pages, the features, who writes the copy, and what happens after launch.
 
-**Fixed-price builds** publish one price for a defined scope. Real Growth Agency builds small business websites for a one-time fee: a landing page plus 3 more pages is $599, with hosting at $20 a year. The domain name is paid separately and there are no monthly fees. Larger packages are listed on the [pricing page](/pricing): Brand + Website at $1,499, Growth at $4,997 and Scale at $6,890.
+**Fixed-price builds** publish one price for a defined scope. Real Growth Agency builds small business websites for a one-time fee: a landing page plus 3 more pages is $599, with hosting at $20 a year. The domain name is paid separately and there are no monthly fees. Delivery is within 15 working days. Larger packages are listed on the [pricing page](/pricing): Brand + Website at $1,499, Growth at $4,997 and Scale at $6,890.
 
 Prices and plans change. Check each provider's own pricing page before you decide.
 
@@ -84,7 +84,7 @@ If a finished site without the homework sounds right, see what is included on th
 
 ### How much should a small business budget for a website?
 
-A small business website budget depends on the route. A do-it-yourself builder is a subscription, with entry plans under $20 a month on annual billing as of December 2026. A done-for-you site is usually a one-time fee; Real Growth Agency charges $599 for a landing page plus 3 more pages, with hosting at $20 a year. Custom projects cost more and should be quoted in writing.
+A small business website budget depends on the route. A do-it-yourself builder is a subscription; Wix's entry premium plan, for example, is listed at $17.77 a month on annual billing as of December 2026. A done-for-you site is usually a one-time fee; Real Growth Agency charges $599 for a landing page plus 3 more pages, with hosting at $20 a year. Custom projects cost more and should be quoted in writing.
 
 ### Is a website under $1,000 any good?
 
@@ -96,7 +96,7 @@ Hire a freelancer for a single, well-defined website job and an agency when seve
 
 ### How long does it take to build a small business website?
 
-The time to build a small business website depends on scope and on how quickly the words and photos are ready. A small site with content in hand moves much faster than a custom build with many pages. Ask for a delivery date in writing before you pay, and ask what the builder needs from you to hit it.
+The time to build a small business website depends on scope and on how quickly the words and photos are ready. A small site with content in hand moves much faster than a custom build with many pages. Real Growth Agency delivers a small business website within 15 working days. Whoever builds yours, ask for a delivery date in writing before you pay, and ask what the builder needs from you to hit it.
 
 ### Do I own my website if someone else builds it?
 
