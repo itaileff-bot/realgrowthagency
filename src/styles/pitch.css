@@ -91,11 +91,19 @@
 .pt-brand { font-weight: 700; color: var(--pt-navy); }
 .pt-footer {
   padding: 2rem 1rem 6rem;
-  color: var(--pt-muted);
+  color: #d3dae4; /* sits on a dark band: needs 4.5:1 or better */
   font-size: 0.9rem;
   text-align: center;
 }
 @media (min-width: 768px) { .pt-footer { padding-bottom: 2rem; } }
+
+/* Links inside running text must not rely on colour alone. */
+.pt-root p a,
+.pt-root li a,
+.pt-root td a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 
 .pt-wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 1.1rem; }
 .pt-wrap--narrow { max-width: 640px; }
