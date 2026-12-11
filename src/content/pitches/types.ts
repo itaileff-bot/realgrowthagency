@@ -54,6 +54,12 @@ export type Pitch = {
   slug: string;
   /** Used for the lead tag, e.g. pitch-halkin. */
   leadSource: string;
+  /**
+   * When true, anyone with the URL can open the pitch: no token or passphrase.
+   * It still serves noindex, no-store and is disallowed in robots.txt.
+   * Remove the flag (or set false) to put the access gate back.
+   */
+  open?: boolean;
   recipient: { first: string; full: string; team: string; organisation: string };
   checkedOn: string;
   hero: {

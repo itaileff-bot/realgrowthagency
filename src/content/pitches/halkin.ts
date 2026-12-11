@@ -7,6 +7,9 @@ const KATHERINE_ARTICLE = 'https://www.halkinbp.com.au/insights/zj0eazpz5j0xmluu
 const halkin: Pitch = {
   slug: 'halkin',
   leadSource: 'pitch-halkin',
+  // Opened to anyone with the link at the owner's request. Still noindex and
+  // disallowed in robots.txt. Delete this line to put the access gate back.
+  open: true,
   recipient: {
     first: 'Kevin',
     full: 'Kevin Lewinsky',
