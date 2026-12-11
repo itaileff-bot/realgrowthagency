@@ -44,6 +44,8 @@ test('credentials: right token and passphrase pass, wrong or other-slug values f
   const env = await configure();
   assert.equal(await checkCredential(env, 'token', 'halkin', 'good-token'), true);
   assert.equal(await checkCredential(env, 'passphrase', 'halkin', 'good-pass'), true);
+  assert.equal(await checkCredential(env, 'passphrase', 'halkin', '  Good-PASS '), true, 'passphrase ignores case and spaces');
+  assert.equal(await checkCredential(env, 'token', 'halkin', 'GOOD-TOKEN'), false, 'token stays exact');
   assert.equal(await checkCredential(env, 'token', 'halkin', 'good-pass'), false, 'kinds are not interchangeable');
   assert.equal(await checkCredential(env, 'token', 'halkin', 'nope'), false);
   assert.equal(await checkCredential(env, 'token', 'other', 'good-token'), false, 'unknown slug');

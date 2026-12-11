@@ -25,7 +25,14 @@ function readable(groups, size) {
 }
 
 const token = randomBytes(24).toString('base64url');
-const passphrase = readable(3, 4);
+// Optional: choose your own short passphrase, e.g. `npm run pitch:credentials -- halkin halkinbp`.
+// Passphrases are matched ignoring case and spaces, so store the normalised form.
+const custom = (process.argv[3] ?? '').trim().toLowerCase();
+if (process.argv[3] !== undefined && custom.length < 4) {
+  console.error('A custom passphrase needs at least 4 characters.');
+  process.exit(1);
+}
+const passphrase = custom || readable(3, 4);
 const hash = (kind, value) => createHmac('sha256', secret).update(`${kind}:${slug}:${value}`).digest('hex');
 
 console.log(`\nShare privately with the recipient:`);

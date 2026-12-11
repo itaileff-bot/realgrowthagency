@@ -75,6 +75,11 @@ export async function hashCredential(secret: string, kind: 'token' | 'passphrase
   return hmacHex(secret, `${kind}:${slug}:${value}`);
 }
 
+/** Lowercase and trim, so "Halkinbp" and " halkinbp " are the same passphrase. */
+export function normalizePassphrase(value: string): string {
+  return value.trim().toLowerCase();
+}
+
 export async function checkCredential(
   env: PitchEnv,
   kind: 'token' | 'passphrase',
@@ -83,7 +88,10 @@ export async function checkCredential(
 ): Promise<boolean> {
   const stored = env.access[slug]?.[kind];
   if (!stored || !value || value.length > 200) return false;
-  return constantTimeEqual(await hashCredential(env.secret, kind, slug, value), stored);
+  // Passphrases are typed by people, so ignore case and stray spaces. Tokens stay exact.
+  const candidate = kind === 'passphrase' ? normalizePassphrase(value) : value;
+  if (!candidate) return false;
+  return constantTimeEqual(await hashCredential(env.secret, kind, slug, candidate), stored);
 }
 
 export async function signPitchCookie(secret: string, slug: string, nowMs = Date.now()): Promise<string> {
