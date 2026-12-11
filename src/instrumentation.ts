@@ -14,6 +14,11 @@ export async function register() {
       invalid: report.invalid,
     });
   }
+  const { readPitchEnv } = await import('./lib/pitchAccess');
+  const pitch = readPitchEnv();
+  if (!pitch.ok) {
+    console.warn('[startup] Private pitches stay locked until pitch env vars are set', { problems: pitch.problems });
+  }
   const { checkOfferEnv } = await import('./lib/offerEnv');
   const offers = checkOfferEnv();
   if (!offers.stripe || !offers.stripeWebhook || !offers.ses || offers.invalid.length > 0) {

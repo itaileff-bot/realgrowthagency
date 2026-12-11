@@ -14,7 +14,21 @@ export function escapeHtml(value: string): string {
  * SES failure; callers log it and carry on.
  */
 export async function sendEmail(message: { to: string; subject: string; text: string; html?: string }): Promise<boolean> {
-  if (!checkOfferEnv().ses) return false;
+  return (await sendEmailDetailed(message)).sent;
+}
+
+/**
+ * Same as sendEmail, but also returns the SES MessageId so callers can log
+ * the provider's acceptance. SES accepting a message is not proof of delivery.
+ */
+export async function sendEmailDetailed(message: {
+  to: string;
+  subject: string;
+  text: string;
+  html?: string;
+  replyTo?: string;
+}): Promise<{ sent: boolean; messageId?: string }> {
+  if (!checkOfferEnv().ses) return { sent: false };
   if (!client) {
     client = new SESv2Client({
       region: process.env.AWS_SES_REGION!.trim(),
@@ -24,10 +38,11 @@ export async function sendEmail(message: { to: string; subject: string; text: st
       },
     });
   }
-  await client.send(
+  const result = await client.send(
     new SendEmailCommand({
       FromEmailAddress: process.env.SES_FROM_EMAIL!.trim(),
       Destination: { ToAddresses: [message.to] },
+      ...(message.replyTo ? { ReplyToAddresses: [message.replyTo] } : {}),
       Content: {
         Simple: {
           Subject: { Data: message.subject, Charset: 'UTF-8' },
@@ -39,7 +54,7 @@ export async function sendEmail(message: { to: string; subject: string; text: st
       },
     }),
   );
-  return true;
+  return { sent: true, messageId: result.MessageId };
 }
 
 /** Where owner notifications go. Falls back to the first configured owner. */

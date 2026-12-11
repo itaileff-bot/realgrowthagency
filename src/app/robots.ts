@@ -47,6 +47,10 @@ const PROPOSALS_PATH = '/proposals/';
 // Owner admin pages serve noindex; API routes are never content.
 const ADMIN_PATH = '/admin/';
 const API_PATH = '/api/';
+// Private client pitches. Unlike /proposals/, this IS disallowed for search
+// crawlers too: the pages sit behind a token or passphrase and serve noindex,
+// so there is nothing to read and no public URL to de-index.
+const PITCH_PATH = '/for/';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -54,12 +58,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: [API_PATH],
+        disallow: [API_PATH, PITCH_PATH],
       },
       {
         userAgent: AI_CRAWLERS,
         allow: '/',
-        disallow: [PROPOSALS_PATH, ADMIN_PATH, API_PATH],
+        disallow: [PROPOSALS_PATH, PITCH_PATH, ADMIN_PATH, API_PATH],
       },
     ],
     sitemap: 'https://www.realgrowthagency.com/sitemap.xml',

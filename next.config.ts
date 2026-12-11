@@ -1,6 +1,11 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Pitch evidence files are read from disk by the protected asset route, so
+  // they must be bundled into that serverless function.
+  outputFileTracingIncludes: {
+    '/api/pitch/asset/[slug]/[file]': ['./pitch-evidence/**/*'],
+  },
   images: {
     remotePatterns: [
       {
