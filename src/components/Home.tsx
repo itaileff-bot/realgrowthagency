@@ -29,13 +29,11 @@ export default function Home() {
       <main id="main">
         <section className="rg-hero">
           <div className="rg-wrap">
-            <p className="rg-eyebrow">Websites from {STARTER_PRICE}</p>
             <h1 className="rg-h1">
               A real website for your business. Built for you.
             </h1>
             <p className="rg-lead">
-              You tell us about your business. A real person builds your
-              website. No software to learn and no tech talk.
+              A real person builds your website. No software to learn.
             </p>
             <div className="rg-actions">
               <BookCallButton />
@@ -46,29 +44,6 @@ export default function Home() {
             <p className="rg-hero__note">
               The call is free. There is no obligation.
             </p>
-
-            <div className="rg-browser" aria-hidden="true">
-              <div className="rg-browser__bar">
-                <span className="rg-browser__dot" />
-                <span className="rg-browser__dot" />
-                <span className="rg-browser__dot" />
-                <span className="rg-browser__url">www.yourbusiness.com</span>
-              </div>
-              <div className="rg-sample">
-                <div className="rg-sample__copy">
-                  <span className="rg-sample__name">Your business name</span>
-                  <span className="rg-sample__title">
-                    Family owned. Here when you need us.
-                  </span>
-                  <span className="rg-sample__text">
-                    Your services, your photos and your phone number, easy to
-                    find.
-                  </span>
-                  <span className="rg-sample__btn">Call us today</span>
-                </div>
-                <div className="rg-sample__art" />
-              </div>
-            </div>
           </div>
         </section>
 
@@ -106,22 +81,19 @@ export default function Home() {
               <li className="rg-step">
                 <h3>We talk</h3>
                 <p>
-                  Book a free 30 minute call. Tell us what your business does
-                  and who your customers are.
+                  Book a free 30 minute call.
                 </p>
               </li>
               <li className="rg-step">
                 <h3>We build</h3>
                 <p>
-                  We design your website and write the words. You send photos
-                  if you have them.
+                  We design it and write the words.
                 </p>
               </li>
               <li className="rg-step">
                 <h3>You approve</h3>
                 <p>
-                  You look it over and ask for changes. When you are happy, we
-                  put it online.
+                  You review it. We launch when you are happy.
                 </p>
               </li>
             </ol>

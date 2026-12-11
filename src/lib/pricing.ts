@@ -75,19 +75,19 @@ export type Faq = { q: string; a: string };
 export const FAQS: Faq[] = [
   {
     q: `What do I get for ${STARTER_PRICE}?`,
-    a: 'A finished landing page for your business, plus 3 more pages. You can add a customer form, and each time someone fills it in, you get an email. We write the words with you, set it up to work on phones and computers, and prepare it so Google and AI search tools can find you (SEO and GEO optimized).',
+    a: 'A finished landing page plus 3 more pages, with an optional customer form. Set up so Google and AI search can find you.',
   },
   {
     q: 'Do I need to know anything about computers?',
-    a: 'No. We ask you about your business in plain English, on a call or by email, and we do the rest. You never have to log in to anything or learn any software.',
+    a: 'No. We ask in plain English and do the rest.',
   },
   {
     q: 'Are there monthly fees?',
-    a: `No monthly fees. The ${STARTER_PRICE} is a one-time price for building your landing page. We host it for you for ${HOSTING_PRICE}. Hosting does not cover your domain name (your web address), which you pay for separately.`,
+    a: `No monthly fees. ${STARTER_PRICE} is one-time. Hosting is ${HOSTING_PRICE}. Your domain name is paid separately.`,
   },
   {
     q: 'Who owns the website?',
-    a: 'You do. Your web address and your website are registered in your name, and you can take them anywhere you like.',
+    a: 'You do. Your website and web address are in your name.',
   },
   {
     q: 'I already have a website. Can you replace it?',
