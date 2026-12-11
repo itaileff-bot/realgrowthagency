@@ -33,8 +33,7 @@ export default function Home() {
               A real website for your business. Built for you.
             </h1>
             <p className="rg-lead">
-              You tell us about your business. A real person builds your
-              website. No software to learn and no tech talk.
+              A real person builds your website. No software to learn.
             </p>
             <div className="rg-actions">
               <BookCallButton />
@@ -82,22 +81,19 @@ export default function Home() {
               <li className="rg-step">
                 <h3>We talk</h3>
                 <p>
-                  Book a free 30 minute call. Tell us what your business does
-                  and who your customers are.
+                  Book a free 30 minute call.
                 </p>
               </li>
               <li className="rg-step">
                 <h3>We build</h3>
                 <p>
-                  We design your website and write the words. You send photos
-                  if you have them.
+                  We design it and write the words.
                 </p>
               </li>
               <li className="rg-step">
                 <h3>You approve</h3>
                 <p>
-                  You look it over and ask for changes. When you are happy, we
-                  put it online.
+                  You review it. We launch when you are happy.
                 </p>
               </li>
             </ol>
