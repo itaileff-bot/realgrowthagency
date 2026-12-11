@@ -29,7 +29,6 @@ export default function Home() {
       <main id="main">
         <section className="rg-hero">
           <div className="rg-wrap">
-            <p className="rg-eyebrow">Websites from {STARTER_PRICE}</p>
             <h1 className="rg-h1">
               A real website for your business. Built for you.
             </h1>
@@ -46,29 +45,6 @@ export default function Home() {
             <p className="rg-hero__note">
               The call is free. There is no obligation.
             </p>
-
-            <div className="rg-browser" aria-hidden="true">
-              <div className="rg-browser__bar">
-                <span className="rg-browser__dot" />
-                <span className="rg-browser__dot" />
-                <span className="rg-browser__dot" />
-                <span className="rg-browser__url">www.yourbusiness.com</span>
-              </div>
-              <div className="rg-sample">
-                <div className="rg-sample__copy">
-                  <span className="rg-sample__name">Your business name</span>
-                  <span className="rg-sample__title">
-                    Family owned. Here when you need us.
-                  </span>
-                  <span className="rg-sample__text">
-                    Your services, your photos and your phone number, easy to
-                    find.
-                  </span>
-                  <span className="rg-sample__btn">Call us today</span>
-                </div>
-                <div className="rg-sample__art" />
-              </div>
-            </div>
           </div>
         </section>
 

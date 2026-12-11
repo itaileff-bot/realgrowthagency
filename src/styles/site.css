@@ -252,111 +252,6 @@ nav.rg-nav {
   color: var(--rg-muted);
 }
 
-.rg-browser {
-  max-width: 920px;
-  margin: 64px auto 0;
-  border-radius: 18px 18px 0 0;
-  border: 1px solid var(--rg-line);
-  border-bottom: 0;
-  background: #fff;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.14);
-  overflow: hidden;
-  text-align: left;
-}
-
-.rg-browser__bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 18px;
-  background: var(--rg-alt);
-  border-bottom: 1px solid var(--rg-line);
-}
-
-.rg-browser__dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #c7c7cc;
-}
-
-.rg-browser__url {
-  flex: 1;
-  margin-left: 12px;
-  padding: 6px 14px;
-  border-radius: 8px;
-  background: #fff;
-  font-size: 0.9375rem;
-  color: var(--rg-muted);
-  text-align: center;
-}
-
-.rg-sample {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  min-height: 340px;
-}
-
-.rg-sample__copy {
-  padding: 48px 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-}
-
-.rg-sample__name {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #2f6f4f;
-}
-
-.rg-sample__title {
-  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.rg-sample__text {
-  font-size: 1.0625rem;
-  color: var(--rg-muted);
-}
-
-.rg-sample__btn {
-  align-self: flex-start;
-  margin-top: 6px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  background: #2f6f4f;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.rg-sample__art {
-  background: linear-gradient(160deg, #dff1e6 0%, #bfe3cd 55%, #8fcfa9 100%);
-  position: relative;
-}
-
-.rg-sample__art::before,
-.rg-sample__art::after {
-  content: '';
-  position: absolute;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.75);
-}
-
-.rg-sample__art::before {
-  inset: 18% 14% 44% 14%;
-}
-
-.rg-sample__art::after {
-  inset: 62% 14% 16% 44%;
-}
-
 /* ── Facts strip ── */
 .rg-facts {
   display: grid;
@@ -1001,19 +896,6 @@ footer.rg-footer {
 
   .rg-actions .rg-btn {
     width: 100%;
-  }
-
-  .rg-sample {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  .rg-sample__copy {
-    padding: 32px 24px;
-  }
-
-  .rg-sample__art {
-    min-height: 140px;
   }
 
   .rg-work,
