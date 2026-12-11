@@ -7,16 +7,9 @@ import {
   ContactSection,
   FaqList,
 } from '@/components/site/sections';
-import {
-  FAQS,
-  HOSTING_PRICE,
-  PACKAGES,
-  STARTER_PRICE,
-} from '@/lib/pricing';
+import { FAQS } from '@/lib/pricing';
 import { WORK } from '@/lib/portfolio';
 import '@/styles/site.css';
-
-const starter = PACKAGES[0];
 
 export default function Home() {
   return (
@@ -35,6 +28,10 @@ export default function Home() {
             <p className="rg-lead">
               A real person builds your website. No software to learn.
             </p>
+            <p className="rg-hero__note">
+              We build for corporate, small business, creatives, SaaS, AI and
+              more.
+            </p>
             <div className="rg-actions">
               <BookCallButton />
               <Link href="/pricing" className="rg-link">
@@ -51,11 +48,8 @@ export default function Home() {
           <div className="rg-wrap">
             <ul className="rg-facts">
               <li className="rg-fact">
-                <strong>One price</strong>
-                <span>
-                  From {STARTER_PRICE}, agreed in writing. Hosting is{' '}
-                  {HOSTING_PRICE}.
-                </span>
+                <strong>Clear terms</strong>
+                <span>Agreed in writing before any work starts.</span>
               </li>
               <li className="rg-fact">
                 <strong>Done for you</strong>
@@ -204,14 +198,14 @@ export default function Home() {
               <p className="rg-eyebrow">
                 A landing page plus 3 more pages
               </p>
-              <p className="rg-price-hero__amount">{starter.price}</p>
+              <p className="rg-price-hero__amount">Built for you</p>
               <p className="rg-price-hero__terms">
-                One-time price for the build
+                A real person builds it, with no software to learn.
               </p>
               <ul className="rg-checks">
-                {starter.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
+                <li>A landing page built by a real person</li>
+                <li>Optional customer form that emails you</li>
+                <li>Works on phones, tablets and computers</li>
               </ul>
               <div className="rg-actions">
                 <BookCallButton />

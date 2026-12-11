@@ -74,7 +74,7 @@ export type Faq = { q: string; a: string };
 
 export const FAQS: Faq[] = [
   {
-    q: `What do I get for ${STARTER_PRICE}?`,
+    q: 'What do I get?',
     a: 'A finished landing page plus 3 more pages, with an optional customer form. Set up so Google and AI search can find you.',
   },
   {
@@ -83,7 +83,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Are there monthly fees?',
-    a: `No monthly fees. ${STARTER_PRICE} is one-time. Hosting is ${HOSTING_PRICE}. Your domain name is paid separately.`,
+    a: 'No monthly fees. Hosting is included. Your domain name is paid separately.',
   },
   {
     q: 'Who owns the website?',

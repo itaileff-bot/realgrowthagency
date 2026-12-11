@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Home from '@/components/Home';
 import { jsonLd, SITE_NAME, SITE_URL } from '@/lib/site';
 
-const title = 'Websites Built for You, from $599';
+const title = 'Websites Built for You';
 const description =
-  'A real person builds your business website for you, from $599. No software to learn, no tech talk. Book a free call with Real Growth Agency.';
+  'A real person builds your business website for you. No software to learn, no tech talk. We build for corporate, small business, creatives, SaaS and AI. Book a free call with Real Growth Agency.';
 
 /**
  * The canonical is declared here, not in the root layout, so it is never
