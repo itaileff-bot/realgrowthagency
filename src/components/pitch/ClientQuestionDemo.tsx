@@ -55,7 +55,7 @@ export function ClientQuestionDemo({ title, label, intro, questions, defaultId, 
 
       <div className="pt-demo__panel" aria-live="polite">
         <div className="pt-demo__answer">
-          <h3>A plain-English answer</h3>
+          <h3>Example response</h3>
           {active.answer.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
