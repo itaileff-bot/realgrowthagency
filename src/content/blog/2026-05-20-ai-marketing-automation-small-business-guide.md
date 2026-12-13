@@ -103,7 +103,7 @@ AI marketing automation levels the playing field for small businesses. The found
 
 Real Growth Agency builds complete AI-powered marketing engines for startups and growing businesses. From brand identity to website development to automated lead generation with Real Growth Bot, we handle the full stack so you can focus on running your business.
 
-[Get a free quote](/contact) and let us show you what an AI-powered marketing engine looks like for your specific business.
+[Get a free quote](/#contact) and let us show you what an AI-powered marketing engine looks like for your specific business.
 
 ---
 

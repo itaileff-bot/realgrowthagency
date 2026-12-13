@@ -121,7 +121,7 @@ Content marketing is a system, not a series of one-off posts. The startups that 
 
 At Real Growth Agency, we build these content engines for startups as part of our [Growth](/pricing) and [Scale](/pricing) packages. From keyword strategy to blog post creation to SEO optimization and distribution, we handle the full content pipeline so founders can focus on building their product.
 
-[Get a free quote](/contact) and we will audit your current content, identify your biggest opportunities, and show you what a 90-day content plan looks like for your business.
+[Get a free quote](/#contact) and we will audit your current content, identify your biggest opportunities, and show you what a 90-day content plan looks like for your business.
 
 ---
 
