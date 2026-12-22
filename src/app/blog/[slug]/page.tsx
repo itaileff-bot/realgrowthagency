@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllPosts, getPostBySlug, markdownToHtml } from '@/lib/blog';
 import { jsonLd } from '@/lib/site';
+import { SiteNav } from '@/components/site/SiteNav';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { BookCallButton } from '@/components/site/sections';
+import '@/styles/site.css';
 
 // Return 404 for slugs not in generateStaticParams
 export const dynamicParams = false;
@@ -126,123 +130,62 @@ export default async function BlogPostPage({ params }: PageProps) {
         />
       )}
 
-      {/* ── NAV ── */}
-      <nav id="navbar" className="scrolled">
-        <div className="nav-inner">
-          <Link href="/" className="logo">
-            <span>Real Growth</span> Agency
-          </Link>
-          <div className="nav-links" id="navLinks">
-            <Link href="/#services">Services</Link>
-            <Link href="/#portfolio">Work</Link>
-            <Link href="/#process">Process</Link>
-            <Link href="/#pricing">Pricing</Link>
-            <Link href="/blog">Blog</Link>
-            <Link href="/#contact">Contact</Link>
-            <Link href="/#contact" className="nav-cta">
-              Get a Free Quote
-            </Link>
-          </div>
-        </div>
-      </nav>
-
-      {/* ── POST HEADER ── */}
-      <section className="blog-post-hero">
-        <div className="container">
-          <div className="blog-post-header">
-            <Link href="/blog" className="blog-post-back">
-              ← Back to Blog
-            </Link>
-            <div className="blog-post-meta">
-              <span className="blog-card-category">{post.category}</span>
-              <span className="blog-card-date">
-                {new Date(post.date).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </span>
-            </div>
-            <h1>{post.title}</h1>
-            <p className="blog-post-description">{post.description}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── POST CONTENT ── */}
-      <article
-        className="blog-post-content"
-        dangerouslySetInnerHTML={{ __html: htmlContent }}
-      />
-
-      {/* ── CTA ── */}
-      <div className="container">
-        <div className="blog-cta">
-          <div className="blog-cta-inner">
-            <h3>Ready to Grow Your Startup?</h3>
-            <p>
-              Get a free strategy call with our team. We&apos;ll audit your
-              current SEO and map out a growth plan, no strings attached.
-            </p>
-            <Link href="/#contact" className="btn-primary">
-              Book Your Free Call →
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* ── FOOTER ── */}
-      <footer>
-        <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <div className="logo">
-                <span>Real Growth</span> Agency
+      <div className="rg">
+        <a href="#main" className="rg-skip">
+          Skip to main content
+        </a>
+        <SiteNav />
+        <main id="main">
+          <section className="rg-hero rg-hero--left">
+            <div className="rg-wrap rg-article">
+              <Link href="/blog" className="rg-back">
+                Back to the blog
+              </Link>
+              <div className="rg-post-meta">
+                <span>{post.category}</span>
+                <time dateTime={post.date}>
+                  {new Date(post.date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                  })}
+                </time>
               </div>
-              <p>
-                AI-powered digital agency building brands, websites, and
-                marketing engines that drive real, measurable growth.
-              </p>
+              <h1 className="rg-h1" style={{ marginTop: 16 }}>
+                {post.title}
+              </h1>
+              <p className="rg-lead">{post.description}</p>
             </div>
-            <div className="footer-col">
-              <h5>Services</h5>
-              <Link href="/#services">Brand Identity</Link>
-              <Link href="/#services">Web Development</Link>
-              <Link href="/#services">App Development</Link>
-              <Link href="/#services">SEO &amp; Content</Link>
-              <Link href="/#services">AI Marketing</Link>
+          </section>
+
+          <section className="rg-section">
+            <div className="rg-wrap">
+              <article
+                className="rg-article"
+                dangerouslySetInnerHTML={{ __html: htmlContent }}
+              />
             </div>
-            <div className="footer-col">
-              <h5>Company</h5>
-              <Link href="/#portfolio">Our Work</Link>
-              <Link href="/#process">How It Works</Link>
-              <Link href="/#pricing">Pricing</Link>
-              <Link href="/#contact">Contact</Link>
+          </section>
+
+          <section className="rg-section rg-alt rg-close">
+            <div className="rg-wrap">
+              <div className="rg-head" style={{ marginBottom: 0 }}>
+                <p className="rg-eyebrow">Free 30 minute call</p>
+                <h2 className="rg-h2">Want us to build it for you?</h2>
+                <p className="rg-lead">
+                  Tell us about your business on a free call. We will look at
+                  your current site and search visibility first, so you get
+                  findings, not questions.
+                </p>
+                <div className="rg-actions">
+                  <BookCallButton />
+                </div>
+              </div>
             </div>
-            <div className="footer-col">
-              <h5>Resources</h5>
-              <a
-                href="https://www.real-growth-bot.com/landing"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Real Growth Bot
-              </a>
-              <Link href="/blog">Blog</Link>
-              <a href="/blog">Case Studies</a>
-              <a href="/#contact">Free SEO Audit</a>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <span>© 2026 Real Growth Agency. All rights reserved.</span>
-            <div className="footer-social">
-              <a href="https://x.com/RealGrowthHQ" target="_blank" rel="noopener noreferrer">𝕏</a>
-              <a href="https://www.linkedin.com/company/real-growth-agency" target="_blank" rel="noopener noreferrer">in</a>
-              <a href="https://www.instagram.com/realgrowthagency" target="_blank" rel="noopener noreferrer">ig</a>
-            </div>
-          </div>
-        </div>
-      </footer>
+          </section>
+        </main>
+        <SiteFooter />
+      </div>
     </>
   );
 }

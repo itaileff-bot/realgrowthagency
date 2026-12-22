@@ -14,7 +14,7 @@ export function BookCallButton({ light = false }: { light?: boolean }) {
       target="_blank"
       rel="noopener noreferrer"
     >
-      Book a free call
+      Book a free 30 minute call
     </a>
   );
 }
@@ -37,6 +37,7 @@ export function ContactSection({ returnPath }: { returnPath: string }) {
     <section className="rg-section rg-alt" id="contact">
       <div className="rg-wrap rg-contact">
         <div>
+          <p className="rg-eyebrow">Get in touch</p>
           <h2 className="rg-h2">Talk to a real person.</h2>
           <p className="rg-lead">
             Tell us a little about your business. We reply within one business
@@ -99,6 +100,9 @@ export function ContactSection({ returnPath }: { returnPath: string }) {
           <button type="submit" className="rg-btn">
             Send message
           </button>
+          <p className="rg-form__small">
+            No spam and no sales sequence. One reply from a person.
+          </p>
         </form>
       </div>
     </section>

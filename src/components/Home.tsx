@@ -9,6 +9,7 @@ import {
 } from '@/components/site/sections';
 import { FAQS } from '@/lib/pricing';
 import { WORK } from '@/lib/portfolio';
+import { HOME_FAQS, HOME_PROCESS, HOME_PROOF, HOME_SERVICES } from '@/lib/home';
 import '@/styles/site.css';
 
 export default function Home() {
@@ -20,22 +21,23 @@ export default function Home() {
       <SiteNav />
 
       <main id="main">
-        <section className="rg-hero">
+        <section className="rg-hero rg-hero--left">
           <div className="rg-wrap">
+            <p className="rg-eyebrow">Real Growth Agency by Brand Refinery</p>
             <h1 className="rg-h1">
-              A real website for your business. Built for you.
+              A real website for your business, built to be{' '}
+              <span className="rg-grad-text">found, trusted and booked</span>
             </h1>
             <p className="rg-lead">
-              A real person builds your website. No software to learn.
-            </p>
-            <p className="rg-hero__note">
-              We build for corporate, small business, creatives, SaaS, AI and
-              more.
+              For business owners who know they need a better website and do
+              not have the time or know-how to build one. A real person designs
+              it, writes the words, gets it on Google and keeps it running. No
+              software to learn.
             </p>
             <div className="rg-actions">
               <BookCallButton />
-              <Link href="/pricing" className="rg-link">
-                See what&apos;s included
+              <Link href="/#portfolio" className="rg-btn rg-btn--outline">
+                See our work
               </Link>
             </div>
             <p className="rg-hero__note">
@@ -44,115 +46,81 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="rg-section rg-alt">
+        <section className="rg-proof" aria-label="Why owners choose us">
           <div className="rg-wrap">
-            <ul className="rg-facts">
-              <li className="rg-fact">
-                <strong>Clear terms</strong>
-                <span>Agreed in writing before any work starts.</span>
-              </li>
-              <li className="rg-fact">
-                <strong>Done for you</strong>
-                <span>We build it and write the words. You approve it.</span>
-              </li>
-              <li className="rg-fact">
-                <strong>Yours to keep</strong>
-                <span>Your web address and website stay in your name.</span>
-              </li>
+            <ul className="rg-proof__grid">
+              {HOME_PROOF.map((item) => (
+                <li key={item.stat}>
+                  <span className="rg-proof__stat">{item.stat}</span>
+                  <span className="rg-proof__label">{item.label}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
 
-        <section className="rg-section" id="process">
+        <section className="rg-section" id="services">
           <div className="rg-wrap">
             <div className="rg-head">
-              <h2 className="rg-h2">Three simple steps.</h2>
+              <p className="rg-eyebrow">What you get</p>
+              <h2 className="rg-h2">Everything a small business needs, from one team</h2>
               <p className="rg-lead">
-                You do the talking. We do the building.
+                Every website we build includes the first five. Add a brand or
+                an online store when you are ready.
               </p>
             </div>
-            <ol className="rg-steps">
-              <li className="rg-step">
-                <h3>We talk</h3>
-                <p>
-                  Book a free 30 minute call.
-                </p>
-              </li>
-              <li className="rg-step">
-                <h3>We build</h3>
-                <p>
-                  We design it and write the words.
-                </p>
-              </li>
-              <li className="rg-step">
-                <h3>You approve</h3>
-                <p>
-                  You review it. We launch when you are happy.
-                </p>
-              </li>
+            <div className="rg-tiles">
+              {HOME_SERVICES.map((service) => {
+                const body = (
+                  <>
+                    <h3>{service.title}</h3>
+                    <p>{service.summary}</p>
+                    <ul className="rg-plus">
+                      {service.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    {service.href && (
+                      <span className="rg-tile__more">{service.more}</span>
+                    )}
+                  </>
+                );
+                return service.href ? (
+                  <Link key={service.title} href={service.href} className="rg-tile">
+                    {body}
+                  </Link>
+                ) : (
+                  <div key={service.title} className="rg-tile">
+                    {body}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="rg-section rg-alt" id="process">
+          <div className="rg-wrap">
+            <div className="rg-head">
+              <p className="rg-eyebrow">How it works</p>
+              <h2 className="rg-h2">You do the talking. We do the building.</h2>
+            </div>
+            <ol className="rg-steps rg-steps--5">
+              {HOME_PROCESS.map((step) => (
+                <li key={step.title} className="rg-step">
+                  <h3>{step.title}</h3>
+                  <p>{step.detail}</p>
+                </li>
+              ))}
             </ol>
           </div>
         </section>
 
-        <section className="rg-section rg-alt" id="services">
+        <section className="rg-section" id="portfolio">
           <div className="rg-wrap">
             <div className="rg-head">
-              <h2 className="rg-h2">Everything a small business needs.</h2>
-              <p className="rg-lead">
-                Every website we build includes all of this.
-              </p>
-            </div>
-            <div className="rg-tiles">
-              <div className="rg-tile rg-tile--wide rg-tile--ink">
-                <h3>Built by a person, not by you</h3>
-                <p>
-                  There is nothing to install and nothing to figure out. If you
-                  can describe your business on the phone, you can have a
-                  website.
-                </p>
-              </div>
-              <div className="rg-tile">
-                <h3>Works on every phone</h3>
-                <p>
-                  Easy to read on phones, tablets and computers, with large
-                  text and clear buttons.
-                </p>
-              </div>
-              <div className="rg-tile">
-                <h3>We write the words</h3>
-                <p>
-                  Tell us about your business in your own words. We turn it
-                  into clear, friendly pages.
-                </p>
-              </div>
-              <div className="rg-tile">
-                <h3>Ready for Google</h3>
-                <p>
-                  Set up so customers can find your business on Google and in
-                  AI search tools. SEO and GEO optimized.
-                </p>
-              </div>
-              <div className="rg-tile">
-                <h3>Customers can reach you</h3>
-                <p>
-                  Add a customer form to your page. Each time someone fills it
-                  in, you get an email.
-                </p>
-              </div>
-            </div>
-            <p className="rg-more">
-              Need a logo, an online store or help with marketing?{' '}
-              <Link href="/pricing" className="rg-link">
-                See all packages
-              </Link>
-            </p>
-          </div>
-        </section>
-
-        <section className="rg-section rg-dark" id="portfolio">
-          <div className="rg-wrap">
-            <div className="rg-head">
-              <h2 className="rg-h2">Websites we have built.</h2>
+              <p className="rg-eyebrow">Our work</p>
+              <h2 className="rg-h2">Websites we have built</h2>
               <p className="rg-lead">
                 Real businesses, live today. Tap any one to visit it.
               </p>
@@ -176,7 +144,7 @@ export default function Home() {
                         work.fit === 'logo' ? 'rg-work__logo' : 'rg-work__fill'
                       }
                       src={work.image}
-                      alt=""
+                      alt={`${work.name} logo`}
                       loading="lazy"
                       style={{ filter: work.filter }}
                     />
@@ -195,21 +163,21 @@ export default function Home() {
         <section className="rg-section rg-alt" id="pricing">
           <div className="rg-wrap">
             <div className="rg-price-hero">
-              <p className="rg-eyebrow">
-                A landing page plus 3 more pages
-              </p>
+              <p className="rg-eyebrow">A landing page plus 3 more pages</p>
               <p className="rg-price-hero__amount">Built for you</p>
               <p className="rg-price-hero__terms">
-                A real person builds it, with no software to learn.
+                A real person builds it, with no software to learn. Fixed price
+                in writing before any work starts.
               </p>
               <ul className="rg-checks">
                 <li>A landing page built by a real person</li>
                 <li>Optional customer form that emails you</li>
                 <li>Works on phones, tablets and computers</li>
+                <li>Your website and web address stay in your name</li>
               </ul>
               <div className="rg-actions">
                 <BookCallButton />
-                <Link href="/pricing" className="rg-link">
+                <Link href="/pricing" className="rg-btn rg-btn--outline">
                   See full pricing
                 </Link>
               </div>
@@ -236,7 +204,7 @@ export default function Home() {
                   website: accounts, benchmark sites, brand kit, build, go live,
                   SEO, AI search, social and back end, in order.
                 </p>
-                <span className="rg-link">Get the free manual</span>
+                <span className="rg-tile__more">Get the free manual</span>
               </Link>
               <Link href="/website-training" className="rg-diy__card">
                 <span className="rg-diy__tag">Live training</span>
@@ -245,21 +213,22 @@ export default function Home() {
                   Four live one-to-one sessions. We work through the manual with
                   you on your own site, and you own everything at the end.
                 </p>
-                <span className="rg-link">See the training</span>
+                <span className="rg-tile__more">See the training</span>
               </Link>
             </div>
           </div>
         </section>
 
-        <section className="rg-section rg-alt">
+        <section className="rg-section rg-alt" id="questions">
           <div className="rg-wrap">
             <div className="rg-head">
-              <h2 className="rg-h2">Common questions.</h2>
+              <p className="rg-eyebrow">Questions</p>
+              <h2 className="rg-h2">Common questions</h2>
             </div>
-            <FaqList faqs={FAQS.slice(0, 4)} />
+            <FaqList faqs={HOME_FAQS} />
             <p className="rg-more">
               <Link href="/pricing#questions" className="rg-link">
-                Read all questions
+                Read all {FAQS.length} questions
               </Link>
             </p>
           </div>

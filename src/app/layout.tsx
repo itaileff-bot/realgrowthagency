@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { Inter, Nunito_Sans, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
@@ -12,6 +12,17 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-space-grotesk',
   weight: ['500', '700'],
+  display: 'swap',
+});
+
+/**
+ * House typeface is Avenir (licensed; Apple devices have it locally). Everyone
+ * else gets Nunito Sans, the closest free match, matching the Real Growth
+ * section on cpg-advisory.com. Inter and Space Grotesk stay for proposals.
+ */
+const nunitoSans = Nunito_Sans({
+  subsets: ['latin'],
+  variable: '--font-nunito-sans',
   display: 'swap',
 });
 
@@ -46,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${nunitoSans.variable}`}>
       <body>{children}</body>
     </html>
   );
