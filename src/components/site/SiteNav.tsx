@@ -21,7 +21,7 @@ export function SiteNav() {
     <nav className="rg-nav" aria-label="Main">
       <div className="rg-nav__inner">
         <Link href="/" className="rg-brand" onClick={close}>
-          Real Growth Agency
+          <span className="rg-brand__mark">Real Growth</span> Agency
         </Link>
         <button
           type="button"
@@ -30,7 +30,8 @@ export function SiteNav() {
           aria-controls="rg-nav-links"
           onClick={() => setOpen(!open)}
         >
-          {open ? 'Close' : 'Menu'}
+          <span className="rg-nav__bars" aria-hidden="true" />
+          <span className="rg-sr">{open ? 'Close menu' : 'Open menu'}</span>
         </button>
         <div
           id="rg-nav-links"
@@ -47,7 +48,7 @@ export function SiteNav() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Book a free call
+            Free 30 min call
           </a>
         </div>
       </div>

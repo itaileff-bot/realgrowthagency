@@ -7,11 +7,19 @@ export function SiteFooter() {
       <div className="rg-wrap">
         <div className="rg-footer__grid">
           <div className="rg-footer__brand">
-            <div className="rg-brand">Real Growth Agency</div>
+            <div className="rg-brand">
+              <span className="rg-brand__mark">Real Growth</span> Agency
+            </div>
             <p>
               Websites, brands and marketing for small businesses, built for
-              you by real people.
+              you by real people. A Brand Refinery company.
             </p>
+            <a
+              href="https://www.cpg-advisory.com/"
+              className="rg-btn rg-btn--lime"
+            >
+              Back to CPG Advisory
+            </a>
           </div>
           <div className="rg-footer__col">
             <h2>Websites</h2>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Home from '@/components/Home';
 import { jsonLd, SITE_NAME, SITE_URL } from '@/lib/site';
+import { HOME_FAQS, HOME_SERVICES } from '@/lib/home';
 
 const title = 'Websites Built for You';
 const description =
@@ -42,6 +43,40 @@ const websiteJsonLd = {
   publisher: { '@id': `${SITE_URL}/#organization` },
 };
 
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#service`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  description,
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'Brand Refinery',
+    url: 'https://www.cpg-advisory.com/',
+  },
+  areaServed: 'US',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Website services',
+    itemListElement: HOME_SERVICES.map((service) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: service.title, description: service.summary },
+    })),
+  },
+};
+
+// Mirrors the four questions visible on the page, word for word.
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+
 export default function HomePage() {
   return (
     <>
@@ -52,6 +87,14 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }}
       />
       <Home />
     </>
