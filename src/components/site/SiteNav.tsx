@@ -13,9 +13,10 @@ const LINKS = [
   { href: '/blog', label: 'Blog' },
 ];
 
-export function SiteNav() {
+export function SiteNav({ hidePricing = false }: { hidePricing?: boolean }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const links = LINKS.filter((link) => !(hidePricing && link.href === '/pricing'));
 
   return (
     <nav className="rg-nav" aria-label="Main">
@@ -37,7 +38,7 @@ export function SiteNav() {
           id="rg-nav-links"
           className={open ? 'rg-nav__links is-open' : 'rg-nav__links'}
         >
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <Link key={link.href} href={link.href} onClick={close}>
               {link.label}
             </Link>

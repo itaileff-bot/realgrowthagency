@@ -45,6 +45,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    ...['/web-design', '/ux-ui-design', '/brand-design', '/seo', '/ai-services'].map(
+      (path) => ({
+        url: `${baseUrl}${path}`,
+        changeFrequency: 'monthly' as const,
+        priority: 0.8,
+      }),
+    ),
     ...blogEntries,
   ];
 }

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { AdminLoginButton } from '@/components/AdminLoginButton';
 
-export function SiteFooter() {
+export function SiteFooter({ hidePricing = false }: { hidePricing?: boolean }) {
   return (
     <footer className="rg-footer">
       <div className="rg-wrap">
@@ -26,11 +26,11 @@ export function SiteFooter() {
             <Link href="/#process">How it works</Link>
             <Link href="/#services">What you get</Link>
             <Link href="/#portfolio">Our work</Link>
-            <Link href="/pricing">Pricing</Link>
+            {!hidePricing && <Link href="/pricing">Pricing</Link>}
           </div>
           <div className="rg-footer__col">
             <h2>Help</h2>
-            <Link href="/pricing#questions">Common questions</Link>
+            {!hidePricing && <Link href="/pricing#questions">Common questions</Link>}
             <Link href="/#contact">Contact us</Link>
             <Link href="/blog">Blog</Link>
             <AdminLoginButton />
