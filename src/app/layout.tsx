@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Nunito_Sans, Space_Grotesk } from 'next/font/google';
+import { OG_IMAGE } from '@/lib/site';
 import './globals.css';
 
 const inter = Inter({
@@ -42,12 +43,14 @@ export const metadata: Metadata = {
     title: 'Real Growth Agency | Web Design, Brand, SEO and AI',
     description:
       'Websites, brands, apps and AI marketing engines built to be found, trusted and booked. Powered by AI, priced for startups, from the team behind Brand Refinery.',
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Real Growth Agency | Web Design, Brand, SEO and AI',
     description:
       'Websites, brands, apps and AI marketing engines built to be found, trusted and booked. Powered by AI, priced for startups, from the team behind Brand Refinery.',
+    images: [OG_IMAGE],
   },
 };
 

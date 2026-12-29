@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ServicePage } from '@/components/site/ServicePage';
-import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
 import '@/styles/site.css';
 
 const title = 'SEO and AI Search Optimisation';
@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/seo`,
     siteName: SITE_NAME,
     type: 'website',
-    images: ['/opengraph-image'],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${title} | ${SITE_NAME}`,
     description,
-    images: ['/twitter-image'],
+    images: [OG_IMAGE],
   },
 };
 
